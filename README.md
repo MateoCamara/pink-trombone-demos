@@ -6,8 +6,10 @@ module (**LEXI**) and a headless **batch generator** that produces a large synth
 speech + landmark dataset.
 
 > 📄 This repository accompanies the paper
-> **"An Acoustic Landmark Database of the English Lexicon via Articulatory Synthesis"** (2026).
-> <!-- TODO: añadir autores, venue y DOI/enlace cuando estén disponibles. -->
+> **"An Acoustic Landmark Database of the English Lexicon via Articulatory Synthesis"**,
+> M. Cámara, J. L. Blanco, J. I. Godino-Llorente, J.-Y. Choi and S. Shattuck-Hufnagel,
+> Interspeech 2026, pp. 6280–6287 ([doi:10.21437/Interspeech.2026-1374](https://doi.org/10.21437/Interspeech.2026-1374)).
+> Supplementary material: <https://mateocamara.com/lexi-challenging-words/>. See [Citation](#citation).
 
 It is a cleaned fork of [`zakaton/pink-trombone-demos`](https://github.com/zakaton/pink-trombone-demos)
 by **Zack Qattan**, which builds on **Neil Thapen's** original Pink Trombone.
@@ -83,6 +85,21 @@ Hugging Face Hub:
 ```python
 from datasets import load_dataset
 ds = load_dataset("mcamara/all-words-in-english-with-pink-trombone", split="train")
+```
+
+## Citation
+
+If you use these demos or the generated dataset, please cite:
+
+```bibtex
+@inproceedings{camara2026database,
+  title={An Acoustic Landmark Database of the {English} Lexicon via Articulatory Synthesis},
+  author={C{\'a}mara, Mateo and Blanco, Jos{\'e} Luis and Godino-Llorente, Juan Ignacio and Choi, Jeung-Yoon and Shattuck-Hufnagel, Stefanie},
+  booktitle={Interspeech 2026},
+  pages={6280--6287},
+  year={2026},
+  doi={10.21437/Interspeech.2026-1374}
+}
 ```
 
 ## Credits & license
