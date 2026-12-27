@@ -26,9 +26,12 @@ by **Zack Qattan**, which builds on **Neil Thapen's** original Pink Trombone.
 
 ## 1. Interactive demo (3 modules)
 
+**Live demo:** <https://mateocamara.github.io/pink-trombone-demos/>. Open the three
+modules from that page, each in its own tab of the same browser.
+
 The `tts`, `pink-trombone` and `lexi` pages talk to each other through the
 [BroadcastChannel API](https://developer.mozilla.org/en-US/docs/Web/API/BroadcastChannel),
-so they must run from a local web server and be open simultaneously.
+so they must be served over HTTP and be open simultaneously. To run them locally:
 
 ```bash
 git clone https://github.com/MateoCamara/pink-trombone-demos.git
