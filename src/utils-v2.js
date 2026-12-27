@@ -88,24 +88,25 @@ function setupConnection(webpageName, onMessage, onConnect) {
 }
 
 /**
- * Resumes the audiocontext when it's suspended after a user clicks
+ * Starts the audio when the user clicks or taps, because browsers keep it suspended until then.
  * @param {AudioContext} audioContext
  */
 function autoResumeAudioContext(audioContext) {
   window.audioContext = audioContext;
-  const resumeAudioContext = () => {
-    console.log(`new audio context state "${audioContext.state}"`);
-    if (audioContext.state != "running" && audioContext.state != "closed") {
-      document.body.addEventListener("click", () => audioContext?.resume(), {
-        once: true,
-      });
+
+  const startAudio = (event) => {
+    // A click made from code, such as button.click(), cannot start the audio.
+    const isFromUser = event.isTrusted;
+    const isPaused = audioContext.state != "running" && audioContext.state != "closed";
+
+    if (isFromUser && isPaused) {
+      audioContext.resume();
     }
   };
-  audioContext.addEventListener("statechange", (e) => {
-    resumeAudioContext();
-  });
-  audioContext.dispatchEvent(new Event("statechange"));
-  //resumeAudioContext();
+
+  document.body.addEventListener("click", startAudio);
+  // On touch screens, tapping the vocal tract does not produce a click.
+  document.body.addEventListener("touchend", startAudio);
 }
 
 /**

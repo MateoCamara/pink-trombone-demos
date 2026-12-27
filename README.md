@@ -68,15 +68,16 @@ node serve.js                    # serves the repo root on http://localhost:8080
 # Terminal 2 — generate:
 node index.js --word hello       # single-word smoke test
 node index.js --limit 50         # first 50 dictionary words
-node index.js --voice M --resume # full run, male voice, resumable
+node index.js --voice male --resume # full run, male voice, resumable
 ```
 
 **Useful flags** (see `index.js`): `--word`, `--words`, `--words-file`, `--limit`,
-`--start`, `--count`, `--voice {M|F}`, `--browsers N`, `--resume`, `--filter-dict`.
+`--start`, `--count`, `--voice {male|female}`, `--browsers N`, `--resume`, `--filter-dict`.
 
 Output is written under `batch-generator/output/` (plus `progress.json` for resume)
 and is **not** versioned — see `.gitignore`. Two synthetic voices are produced:
-`M` (140 Hz, tract length 44) and `F` (220 Hz, tract length 38), at 44.1 kHz mono.
+`male` (140 Hz, tract length 44) and `female` (220 Hz, tract length 38), at 44.1 kHz
+mono. The published dataset labels them `M` and `F`.
 The full schema is documented in [`batch-generator/dataset_card.md`](batch-generator/dataset_card.md).
 
 ### Generated dataset
